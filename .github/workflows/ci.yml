@@ -35,6 +35,7 @@ jobs:
           node-version: 22
           cache: pnpm
       - run: pnpm install --frozen-lockfile
+      - run: pnpm build:type-deps
       - run: pnpm test:integration
 
   dashboard-e2e:
@@ -64,6 +65,7 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm exec playwright install --with-deps chromium
+      - run: pnpm build:type-deps
       - run: pnpm migrate
       - run: pnpm --filter @relay-ai/example demo
       - run: pnpm test:e2e
