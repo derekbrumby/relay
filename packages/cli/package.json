@@ -1,0 +1,43 @@
+{
+  "name": "@relay-ai/cli",
+  "version": "0.1.0",
+  "description": "Developer CLI for Relay",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "relay": "./dist/index.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/config.d.ts",
+      "import": "./dist/config.js",
+      "default": "./dist/config.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json && node ../../scripts/make-cli-executable.mjs",
+    "clean": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\"",
+    "dev": "tsx src/index.ts",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@relay-ai/core": "workspace:*",
+    "@relay-ai/postgres": "workspace:*",
+    "@relay-ai/provider-anthropic": "workspace:*",
+    "@relay-ai/provider-openai": "workspace:*",
+    "@relay-ai/runtime": "workspace:*",
+    "@relay-ai/telemetry": "workspace:*",
+    "chokidar": "^4.0.3",
+    "jiti": "^2.6.0",
+    "pg": "^8.22.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.18.0",
+    "@types/pg": "^8.15.5",
+    "tsx": "^4.20.5",
+    "typescript": "^5.9.2"
+  }
+}

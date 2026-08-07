@@ -1,0 +1,42 @@
+{
+  "name": "relay-ai",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Reliable execution for TypeScript AI tasks",
+  "license": "MIT",
+  "packageManager": "pnpm@10.15.1",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "pnpm -r --if-present build",
+    "clean": "pnpm -r --if-present clean",
+    "dev": "pnpm --filter @relay-ai/cli dev dev",
+    "format:check": "prettier --check .",
+    "lint": "eslint .",
+    "migrate": "pnpm --filter @relay-ai/cli dev migrate",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "test:e2e": "playwright test",
+    "test:integration": "vitest run --config vitest.integration.config.ts",
+    "typecheck": "pnpm build:type-deps && pnpm -r --if-present typecheck",
+    "build:type-deps": "pnpm --filter @relay-ai/core build && pnpm --filter @relay-ai/telemetry build && pnpm --filter @relay-ai/runtime build && pnpm --filter @relay-ai/provider-openai build && pnpm --filter @relay-ai/provider-anthropic build && pnpm --filter @relay-ai/postgres build",
+    "changeset": "changeset",
+    "release": "pnpm build && changeset publish"
+  },
+  "devDependencies": {
+    "@changesets/cli": "^2.29.7",
+    "@eslint/js": "^9.35.0",
+    "@playwright/test": "^1.55.0",
+    "@testcontainers/postgresql": "^12.1.0",
+    "@types/node": "^22.18.0",
+    "@vitest/coverage-v8": "^3.2.4",
+    "eslint": "^9.35.0",
+    "eslint-config-next": "^16.3.0",
+    "prettier": "^3.6.2",
+    "tsx": "^4.20.5",
+    "typescript": "^5.9.2",
+    "typescript-eslint": "^8.42.0",
+    "vitest": "^3.2.4"
+  }
+}
