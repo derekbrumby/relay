@@ -66,6 +66,7 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm exec playwright install --with-deps chromium
       - run: pnpm build:type-deps
+      - run: pnpm --filter @relay-ai/cli build
       - run: pnpm migrate
       - run: pnpm --filter @relay-ai/example demo
       - run: pnpm test:e2e
